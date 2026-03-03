@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planejamento Estratégico 2026 - Polidoro Home</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;1,300;1,400&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #fdfdfd;
+            color: #1a1a1a;
+            overflow: hidden;
+        }
+        .title-font {
+            font-family: 'Playfair Display', serif;
+            font-weight: 300;
+        }
+        
+        /* Efeito Dourado EXCLUSIVO para as metas */
+        .text-gold-metallic {
+            background: linear-gradient(to right, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0px 2px 4px rgba(0,0,0,0.05);
+            font-weight: 400;
+        }
+
+        .slide {
+            width: 100%;
+            height: 100vh;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            text-align: center;
+            background-color: #fdfdfd;
+        }
+        .slide.active {
+            opacity: 1;
+            z-index: 2;
+        }
+
+        /* Navigation Arrows */
+        .nav-arrow {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 20;
+            cursor: pointer;
+            background-color: rgba(255, 255, 255, 0.4);
+            color: #1a1a1a;
+            padding: 1rem;
+            border-radius: 50%;
+            transition: all 0.3s;
+            border: 1px solid rgba(26, 26, 26, 0.1);
+            backdrop-filter: blur(4px);
+        }
+        .nav-arrow:hover {
+            background-color: rgba(255, 255, 255, 0.9);
+            transform: translateY(-50%) scale(1.05);
+        }
+        #prev { left: 2.5rem; }
+        #next { right: 2.5rem; }
+        
+        /* Slide Counter */
+        .slide-counter {
+            position: fixed;
+            bottom: 2.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 20;
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            color: #1a1a1a;
+            font-family: 'Open Sans', sans-serif;
+            text-transform: uppercase;
+        }
+
+        /* Table Styles */
+        .table-container {
+            width: 100%; max-height: 70vh; overflow-y: auto;
+            border: 1px solid #e5e7eb; border-radius: 4px; background-color: white;
+        }
+        .table-container::-webkit-scrollbar { width: 4px; }
+        .table-container::-webkit-scrollbar-thumb { background-color: #1a1a1a; }
+        .planning-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.8rem; text-align: left; }
+        .planning-table th { background-color: #1a1a1a; color: white; padding: 15px; position: sticky; top: 0; z-index: 10; font-family: 'Playfair Display', serif; font-weight: 300; letter-spacing: 0.05em; }
+        .planning-table td { padding: 12px; border-bottom: 1px solid #f3f4f6; border-right: 1px solid #f3f4f6; }
+        .month-cell { background-color: #f9fafb; font-weight: 600; text-align: center; vertical-align: middle !important; width: 60px; border-right: 1px solid #e5e7eb !important; }
+        .quinzena-cell { color: #666; font-weight: 400; width: 50px; text-align: center; }
+
+        /* Fashionista Image Placeholders */
+        .img-placeholder {
+            width: 100%; height: 100%; min-height: 300px;
+            background-color: #f9fafb; border: 1px solid #e5e7eb;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            color: #9ca3af; transition: all 0.3s ease; position: relative; overflow: hidden;
+        }
+        .img-placeholder::after {
+            content: ''; position: absolute; inset: 10px; border: 1px dashed #d1d5db; pointer-events: none;
+        }
+        .img-placeholder svg { width: 24px; height: 24px; stroke-width: 1; margin-bottom: 8px; stroke: #9ca3af; fill: none; }
+        .img-placeholder span { font-family: 'Playfair Display', serif; font-size: 13px; font-style: italic; letter-spacing: 0.05em; text-align: center; padding: 0 1rem;}
+        
+        /* Pie Chart */
+        .pie-chart-wrapper {
+            background: conic-gradient(
+                #1a1a1a 0% 30.0%, 
+                #4b5563 30.0% 57.9%, 
+                #9ca3af 57.9% 76.7%, 
+                #d1d5db 76.7% 93.8%, 
+                #f3f4f6 93.8% 100%
+            );
+        }
+
+        /* Modals for Checklists */
+        .modal-overlay {
+            position: fixed; inset: 0; background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(5px); z-index: 100; opacity: 0; pointer-events: none;
+            display: flex; align-items: center; justify-content: center; transition: opacity 0.4s ease;
+        }
+        .modal-overlay.active { opacity: 1; pointer-events: auto; }
+        .modal-box {
+            background: #fff; border: 1px solid #e5e7eb; padding: 4rem; max-width: 800px; width: 90%; max-height: 90vh; overflow-y: auto;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1); transform: translateY(20px); transition: all 0.4s ease;
+        }
+        .modal-overlay.active .modal-box { transform: translateY(0); }
+        .close-btn { position: absolute; top: 1.5rem; right: 1.5rem; cursor: pointer; color: #1a1a1a; }
+        .checklist-item { border-bottom: 1px solid #f3f4f6; padding: 12px 0; display: flex; align-items: flex-start; gap: 12px; }
+        .checklist-item input[type="checkbox"] { accent-color: #1a1a1a; width: 16px; height: 16px; margin-top: 4px;}
+        .checklist-text { font-size: 0.9rem; font-weight: 300; color: #374151; }
+        .checklist-category { font-family: 'Playfair Display', serif; font-size: 1.25rem; margin-top: 1.5rem; margin-bottom: 0.5rem; color: #1a1a1a; border-bottom: 1px solid #1a1a1a; padding-bottom: 4px; }
+
+        /* Estética Editorial */
+        .editorial-line { width: 40px; height: 1px; background-color: #1a1a1a; margin: 1.5rem 0; }
+        .btn-editorial {
+            border: 1px solid #1a1a1a; background: transparent; color: #1a1a1a;
+            padding: 12px 24px; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.75rem;
+            transition: all 0.3s ease; cursor: pointer; font-weight: 600;
+        }
+        .btn-editorial:hover { background: #1a1a1a; color: #fff; }
+
+        /* Dinamismo Card */
+        .step-card { border-left: 2px solid #e5e7eb; padding-left: 2rem; position: relative; }
+        .step-card::before {
+            content: ''; position: absolute; left: -5px; top: 0; width: 8px; height: 8px;
+            background: #1a1a1a; border-radius: 50%;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="confetti-canvas" style="position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:9999;"></canvas>
+
+    <!-- SLIDE 1: CAPA -->
+    <div id="slide-1" class="slide active">
+        <div class="flex flex-col items-center justify-center w-full max-w-5xl">
+            <div class="flex items-center justify-center gap-16 mb-16">
+                <!-- Logos reduzidas -->
+                <img src="https://polidorohome.com.br/wp-content/uploads/2023/12/logopolidorohome.svg" alt="Polidoro Home" class="w-64 opacity-90">
+                <div class="w-px h-16 bg-gray-200"></div>
+                <img src="https://i.postimg.cc/02VXH4Xg/logo-black.png" alt="Cromack" class="w-40 opacity-80">
+            </div>
+            <p class="font-light tracking-[0.4em] uppercase text-xs text-gray-400 mb-6">Master Plan</p>
+            <h1 class="title-font text-5xl md:text-7xl text-[#1a1a1a]">Planejamento<br><span class="italic text-6xl">Estratégico 2026</span></h1>
+        </div>
+    </div>
+
+    <!-- SLIDE 2: AGENDA -->
+    <div id="slide-2" class="slide">
+        <div class="max-w-5xl w-full mx-auto text-left">
+            <div class="border-b border-gray-200 pb-6 mb-12 flex justify-between items-end">
+                <h2 class="title-font text-5xl text-[#1a1a1a]">Índice</h2>
+                <span class="font-light text-sm uppercase tracking-widest text-gray-400">Sumário Executivo</span>
+            </div>
+            <div class="grid md:grid-cols-2 gap-x-20 gap-y-6 font-light text-lg text-gray-700">
+                <p><span class="font-serif italic text-gray-400 mr-4">01</span> Fundação da Marca</p>
+                <p><span class="font-serif italic text-gray-400 mr-4">02</span> Metas Globais</p>
+                <p><span class="font-serif italic text-gray-400 mr-4">03</span> Arquitetura de Frentes</p>
+                <p><span class="font-serif italic text-gray-400 mr-4">04</span> Share Financeiro</p>
+                <p><span class="font-serif italic text-gray-400 mr-4">05</span> Ecossistema de Canais</p>
+                <p><span class="font-serif italic text-gray-400 mr-4">06</span> Master Plan Anual</p>
+                <p><span class="font-serif italic text-gray-400 mr-4">07</span> <span class="font-semibold">Deep Dive:</span> Sushi</p>
+                <p><span class="font-serif italic text-gray-400 mr-4">08</span> <span class="font-semibold">Deep Dive:</span> Bespoke + Páscoa</p>
+                <p><span class="font-serif italic text-gray-400 mr-4">09</span> <span class="font-semibold">Deep Dive:</span> Boleiras (Your Gallery)</p>
+                <p><span class="font-serif italic text-gray-400 mr-4">10</span> Calendário H2</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         NOVA SEÇÃO: FUNDAÇÃO DA MARCA (5 SLIDES)
+         ========================================== -->
+    <!-- Slide: Quem Somos -->
+    <div id="slide-fundacao-1" class="slide bg-white p-0">
+    <div class="flex w-full h-full items-center">
+        <div class="w-1/2 px-16 text-left">
+            <p class="text-[0.65rem] uppercase tracking-widest text-gray-400 mb-6">A Origem</p>
+            <h2 class="title-font text-5xl leading-tight text-[#1a1a1a] mb-6">Quem é a<br><span class="italic text-gray-400">Polidoro Home</span></h2>
+            <div class="editorial-line"></div>
+            <p class="font-light text-gray-600 text-sm mb-4 leading-relaxed">A Polidoro Home nasceu do desejo genuíno da nossa diretora criativa e fundadora de levar ainda mais beleza para o lar das pessoas. Acreditamos profundamente que um lar bonito e organizado transforma o dia, transforma a energia da casa e impacta diretamente a forma como vivemos.</p>
+            <p class="font-light text-gray-600 text-sm mb-4 leading-relaxed">Para nós, beleza e organização caminham juntas. Decorar não é excesso — é cuidado. É intenção. É amor.</p>
+            <p class="font-light text-gray-600 text-sm mb-4 leading-relaxed">Começamos com linhas de mesa posta, mas desde o início nosso olhar foi além. Criamos peças versáteis, pensadas para ir além da função tradicional. Não são itens para ficar guardados esperando uma ocasião especial. São peças para viver a casa. Para ficarem expostas. Para transitarem entre ambientes. Para fazerem parte da rotina com beleza e significado.</p>
+            <p class="font-light text-gray-600 text-sm leading-relaxed">Porque o momento ao redor da mesa é vivo. É celebração. É conexão. E queremos estar presentes nesses momentos.</p>
+        </div>
+        <div class="w-1/2 h-full p-4 pl-0">
+            <div class="h-full w-full">
+                <img src="https://polidorohome.com.br/wp-content/uploads/2025/09/finais-32-scaled.jpg.webp" 
+                     alt="Polidoro Home - Diretora Criativa" 
+                     class="w-full h-full object-cover shadow-sm">
+            </div>
+        </div>
+    </div>
+</div>
+    <!-- Slide: Nossa Essência (Mosaico) -->
+   <div id="slide-fundacao-2" class="slide bg-gray-50">
+    <div class="max-w-6xl w-full mx-auto flex h-[80vh] items-center gap-12">
+        <div class="w-1/3 text-left">
+            <h2 class="title-font text-5xl text-[#1a1a1a] mb-6">Nossa<br><span class="italic text-gray-400">Essência</span></h2>
+            <div class="editorial-line"></div>
+            <ul class="space-y-4 font-light text-gray-600 text-sm mb-10">
+                <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 bg-[#1a1a1a] rounded-full"></span> Beleza que transforma energia</li>
+                <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 bg-[#1a1a1a] rounded-full"></span> Organização que gera bem-estar</li>
+                <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 bg-[#1a1a1a] rounded-full"></span> Versatilidade com propósito</li>
+                <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 bg-[#1a1a1a] rounded-full"></span> Luxo que acolhe</li>
+                <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 bg-[#1a1a1a] rounded-full"></span> Decoração como ato de amor</li>
+            </ul>
+            <p class="font-serif italic text-gray-500 text-lg leading-relaxed">"Queremos que a marca se torne um lar para as pessoas. Um lugar seguro, inspirador e desejado. Porque no final, casa é isso: é onde a vida acontece. E nós existimos para fazer parte dela."</p>
+        </div>
+        
+        <div class="w-2/3 h-full grid grid-cols-2 grid-rows-2 gap-4 py-4">
+            <div class="row-span-2 overflow-hidden bg-white shadow-sm">
+                <img src="https://polidorohome.com.br/wp-content/uploads/2023/12/tabua-curva-carrara-1.jpg.webp" 
+                     alt="Tábua Curva Carrara" class="w-full h-full object-cover">
+            </div>
+            
+            <div class="overflow-hidden bg-white shadow-sm">
+                <img src="https://polidorohome.com.br/wp-content/uploads/2023/12/escultura-nero.png.webp" 
+                     alt="Escultura Nero" class="w-full h-full object-cover">
+            </div>
+            
+            <div class="overflow-hidden bg-white shadow-sm">
+                <img src="https://polidorohome.com.br/wp-content/uploads/2023/12/bandeja-sol-polidoro-home-3.jpg.webp" 
+                     alt="Bandeja Sol" class="w-full h-full object-cover">
+            </div>
+            
+            </div>
+    </div>
+</div>
+
+    <!-- Slide: Nosso Propósito -->
+    <div id="slide-fundacao-3" class="slide p-0 bg-white">
+    <div class="flex w-full h-full items-center flex-row-reverse">
+        <div class="w-[45%] px-16 text-left">
+            <p class="text-[0.65rem] uppercase tracking-widest text-gray-400 mb-6">O Porquê</p>
+            <h2 class="title-font text-5xl leading-tight text-[#1a1a1a] mb-6">Nosso<br><span class="italic text-gray-400">Propósito</span></h2>
+            <div class="editorial-line"></div>
+            <p class="font-light text-gray-600 text-lg mb-6 leading-relaxed italic">"Acreditamos que decorar é um ato de amor."</p>
+            <p class="font-light text-gray-600 text-sm mb-6 leading-relaxed">É através da decoração que expressamos cuidado, acolhimento e identidade. A casa é o nosso refúgio, nosso ponto de encontro, nosso espaço de energia e afeto.</p>
+            <p class="font-light text-gray-600 text-sm mb-6 leading-relaxed">A Polidoro Home existe para transformar casas em lares — e lares em experiências. Queremos participar dos momentos especiais das pessoas:</p>
+            <ul class="space-y-2 text-sm font-light text-gray-500 mb-6 border-l-2 border-gray-200 pl-4">
+                <li>De um jantar simples que vira memória,</li>
+                <li>De uma celebração entre amigos,</li>
+                <li>De um presente escolhido com carinho,</li>
+                <li>De um detalhe que muda o clima da casa.</li>
+            </ul>
+            <p class="font-semibold text-[#1a1a1a] text-sm">Mais do que vender produtos, queremos fazer parte das histórias.</p>
+        </div>
+        <div class="w-[55%] h-full p-4 pr-0">
+            <div class="h-full w-full">
+                <img src="https://polidorohome.com.br/wp-content/uploads/2024/01/28.png.webp" 
+                     alt="Nosso Propósito - Polidoro Home" 
+                     class="w-full h-full object-cover shadow-sm">
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- Slide: Público e Dor -->
+    <div id="slide-fundacao-4" class="slide bg-gray-50">
+        <div class="max-w-5xl w-full mx-auto text-center">
+            <p class="text-[0.65rem] uppercase tracking-widest text-gray-400 mb-8">Análise de Audiência</p>
+            <h2 class="title-font text-5xl mb-12 text-[#1a1a1a]">Nosso Público & Sua Dor</h2>
+            
+            <div class="bg-white p-12 rounded shadow-sm border border-gray-200 mb-16 relative max-w-3xl mx-auto">
+                <span class="absolute top-4 left-6 text-7xl font-serif text-gray-200 leading-none">"</span>
+                <h3 class="title-font text-3xl text-[#1a1a1a] italic relative z-10">Eu quero uma casa bonita,<br>mas não quero ter trabalho.</h3>
+            </div>
+            
+            <p class="font-light text-gray-600 text-sm mb-8 leading-relaxed max-w-3xl mx-auto">Entendemos que o nosso público valoriza beleza, mas prioriza praticidade. Eles não querem perder tempo pensando no que combina com o quê. Não querem errar na escolha. Não querem peças limitadas a um único uso.</p>
+
+            <div class="grid md:grid-cols-2 gap-8 text-left max-w-4xl mx-auto">
+                <div class="border-t border-gray-200 pt-4">
+                    <h4 class="font-bold text-[#1a1a1a] text-xs uppercase tracking-wider mb-3">A Solução</h4>
+                    <p class="text-xs font-light text-gray-600 leading-relaxed">Desenvolvemos produtos extremamente versáteis — peças que transitam do lavabo à sala, do quarto à bancada da cozinha, da casa ao barco.</p>
+                </div>
+                <div class="border-t border-[#1a1a1a] pt-4">
+                    <h4 class="font-bold text-[#1a1a1a] text-xs uppercase tracking-wider mb-3">O Resultado</h4>
+                    <p class="text-xs font-light text-gray-600 leading-relaxed">Produtos que se adaptam ao estilo de vida contemporâneo, acompanhando diferentes momentos com naturalidade. Nós simplificamos a decoração sem abrir mão da sofisticação.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide: Posicionamento e Comunicação -->
+    <div id="slide-fundacao-5" class="slide bg-white">
+        <div class="max-w-6xl w-full mx-auto text-left">
+            <div class="grid md:grid-cols-2 gap-20">
+                <!-- Posicionamento -->
+                <div>
+                    <h2 class="title-font text-4xl mb-6 text-[#1a1a1a]">Como Queremos<br><span class="italic text-gray-400">Ser Vistos</span></h2>
+                    <div class="editorial-line"></div>
+                    <ul class="space-y-3 font-light text-gray-600 text-sm mb-8">
+                        <li>— Referência em decoração versátil e sofisticada.</li>
+                        <li>— A primeira marca que vem à mente para presentear.</li>
+                        <li>— O lugar para onde as pessoas recorrem para viver um momento especial.</li>
+                        <li>— Uma marca que conecta.</li>
+                    </ul>
+                    <p class="font-serif italic text-2xl text-gray-800 mb-4">"Sim, somos uma marca de luxo.<br>Mas não um luxo distante."</p>
+                    <p class="font-light text-sm text-gray-600 leading-relaxed">Queremos um luxo acolhedor. Próximo. Afetivo. A Polidoro Home precisa ser percebida como um abraço: quando o cliente recebe um produto, abre uma embalagem, lê uma mensagem nossa ou visita nosso perfil. A experiência precisa transmitir aconchego, cuidado e pertencimento.</p>
+                </div>
+                
+                <!-- Comunicação -->
+                <div class="bg-gray-50 p-10 rounded border border-gray-100 flex flex-col justify-center">
+                    <h2 class="title-font text-3xl mb-6 text-[#1a1a1a]">Como Nos<br>Comunicamos</h2>
+                    <ul class="space-y-4 font-light text-gray-600 text-sm mb-10 border-l-2 border-gray-200 pl-4">
+                        <li><strong>Tom de Voz:</strong> Acolhimento. Sofisticação sem arrogância. Beleza com leveza. Elegância com proximidade.</li>
+                        <li><strong>Linguagem:</strong> Falamos sobre casa como quem fala de lar. Falamos sobre decoração como quem fala de cuidado. Falamos sobre produtos como quem fala de experiências.</li>
+                    </ul>
+                    <div class="bg-[#1a1a1a] text-white p-6 text-center shadow-lg">
+                        <p class="font-serif italic text-lg leading-relaxed text-gray-300">Não vendemos apenas objetos.<br><span class="text-white">Vendemos sensações.</span><br>Vendemos momentos.<br><span class="text-white">Vendemos memória.</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 3: METAS -->
+    <div id="slide-3" class="slide bg-gray-50">
+        <div class="max-w-4xl mx-auto w-full text-center">
+            <p class="font-light tracking-[0.3em] uppercase text-xs text-gray-500 mb-8 border-b border-gray-300 pb-4 inline-block">Meta Global</p>
+            <!-- Fonte levemente reduzida -->
+            <h2 class="title-font text-6xl md:text-8xl mb-16 text-gold-metallic tracking-wide">R$ 1.010.260</h2>
+            
+            <div class="flex items-center justify-center gap-16 pt-8">
+                <div class="text-right">
+                    <p class="text-[0.65rem] uppercase tracking-widest text-gray-400 mb-2">Realizado (Jan/Fev)</p>
+                    <p class="title-font text-3xl text-gray-500">R$ 43.000</p>
+                </div>
+                <div class="w-px h-16 bg-gray-300"></div>
+                <div class="text-left">
+                    <p class="text-[0.65rem] uppercase tracking-widest text-gray-400 mb-2">Alvo Planejamento (Mar-Dez)</p>
+                    <p class="title-font text-4xl text-gold-metallic tracking-wider">R$ 967.260</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         FRENTES DE RECEITA (5 SLIDES INDIVIDUAIS)
+         ========================================== -->
+    <!-- Frente 1: E-commerce -->
+   <div id="slide-4" class="slide p-0 bg-white">
+    <div class="flex w-full h-full items-center">
+        <div class="w-1/2 px-16 text-left">
+            <p class="text-[0.65rem] uppercase tracking-widest text-gray-400 mb-6">Frente de Receita 01</p>
+            <h2 class="title-font text-6xl leading-tight text-[#1a1a1a] mb-6">O Motor<br><span class="italic text-gray-400">E-commerce</span></h2>
+            <div class="editorial-line"></div>
+            <p class="font-light text-gray-600 text-sm mb-8 leading-relaxed">A base de escala rápida. Focado na nova plataforma Shopify, otimizado para navegação premium e visual rápido (Mobile First).</p>
+            <div class="space-y-4">
+                <div>
+                    <h4 class="font-semibold text-gray-800 text-xs uppercase tracking-wider mb-1">Tráfego Afiliado (UGC)</h4>
+                    <p class="text-xs font-light text-gray-500">Uso massivo de criadoras de conteúdo focadas em lifestyle. Elas geram tráfego qualificado via links parametrizados (sem uso de cupons de desconto).</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-gray-800 text-xs uppercase tracking-wider mb-1">Giro de Peças Utilitárias</h4>
+                    <p class="text-xs font-light text-gray-500">Foco em tábuas de entrada, bandejas menores e utensílios do dia a dia. Baixo atrito de decisão.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-gray-800 text-xs uppercase tracking-wider mb-1">Stock Outs Programados</h4>
+                    <p class="text-xs font-light text-gray-500">Peças com limite claro de estoque. A falta do produto nas prateleiras virtuais gera desejo de urgência natural na reposição.</p>
+                </div>
+            </div>
+        </div>
+        <div class="w-1/2 h-full p-4 pl-0">
+            <div class="img-placeholder h-full bg-gray-50 border-gray-200">
+                <img src="https://polidorohome.com.br/wp-content/uploads/2025/11/8-1.jpg.webp" alt="E-commerce Lifestyle" class="w-full h-full object-cover">
+            </div>
+        </div>
+    </div>
+</div>
+    <!-- Frente 2: Eventos Físicos -->
+    <div id="slide-5" class="slide p-0 bg-gray-50">
+    <div class="flex w-full h-full items-center flex-row-reverse">
+        <div class="w-1/2 px-16 text-left">
+            <p class="text-[0.65rem] uppercase tracking-widest text-gray-400 mb-6">Frente de Receita 02</p>
+            <h2 class="title-font text-6xl leading-tight text-[#1a1a1a] mb-6">A Imersão<br><span class="italic text-gray-400">Física</span></h2>
+            <div class="editorial-line"></div>
+            <p class="font-light text-gray-600 text-sm mb-8 leading-relaxed">A engrenagem de brand awareness. O luxo precisa ser tocado e sentido para ancorar o valor no digital.</p>
+            <div class="space-y-4">
+                <div>
+                    <h4 class="font-semibold text-gray-800 text-xs uppercase tracking-wider mb-1">Almoços VIPs</h4>
+                    <p class="text-xs font-light text-gray-500">Restaurantes selecionados (Ex: Omakase). Formato intimista para antecipação de lançamentos e relacionamento profundo com clientes ativas.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-gray-800 text-xs uppercase tracking-wider mb-1">Lançamentos Presenciais (Talks)</h4>
+                    <p class="text-xs font-light text-gray-500">Ações grandiosas (Ex: Evento Winter, Blumenau). Eventos com conteúdo (mesas com talks de arquitetos/médicos) que geram altíssimo pico de fechamento de caixa imediato no local.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-gray-800 text-xs uppercase tracking-wider mb-1">Geração de Material (Earned Media)</h4>
+                    <p class="text-xs font-light text-gray-500">As clientes se tornam as modelos da marca. O registro das convidadas nutre as redes sociais por semanas.</p>
+                </div>
+            </div>
+        </div>
+        <div class="w-1/2 h-full p-4 pr-0">
+            <div class="img-placeholder h-full bg-white border-gray-200">
+                <img src="https://i.ibb.co/dwqqmxNY/598691414-18078839837467714-9464123262116643-n.jpg" alt="Evento Físico Polidoro Home" class="w-full h-full object-cover">
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- Frente 3: Alto Ticket B2B -->
+    <div id="slide-6" class="slide p-0 bg-white">
+    <div class="flex w-full h-full items-center">
+        <div class="w-1/2 px-16 text-left">
+            <p class="text-[0.65rem] uppercase tracking-widest text-gray-400 mb-6">Frente de Receita 03</p>
+            <h2 class="title-font text-6xl leading-tight text-[#1a1a1a] mb-6">Alto Ticket<br><span class="italic text-gray-400">Consultivo</span></h2>
+            <div class="editorial-line"></div>
+            <p class="font-light text-gray-600 text-sm mb-8 leading-relaxed">Venda direta, fora do fluxo do e-commerce. Relacionamento focado em ticket médio elevado e projetos completos.</p>
+            <div class="space-y-4">
+                <div>
+                    <h4 class="font-semibold text-gray-800 text-xs uppercase tracking-wider mb-1">Polo Náutico</h4>
+                    <p class="text-xs font-light text-gray-500">Clientes provindos do Boat Show Rio/SP, Catarina Aviation e Marina Itajaí. Foco em peças inquebráveis (acrílico/corian) e projetos sob medida para embarcações.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-gray-800 text-xs uppercase tracking-wider mb-1">Personal Organizer (Ação Márcia)</h4>
+                    <p class="text-xs font-light text-gray-500">Prospecção ativa através de catálogos dedicados enviados a POs, inserindo os produtos como parte da organização de luxo de clientes finais.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-gray-800 text-xs uppercase tracking-wider mb-1">Arquitetura de Interiores</h4>
+                    <p class="text-xs font-light text-gray-500">Relacionamento com escritórios para finalização de obra (produção). Envio do portfólio de peças statement (Adornos/Mobiliário).</p>
+                </div>
+            </div>
+        </div>
+        <div class="w-1/2 h-full p-4 pl-0">
+            <div class="h-full bg-gray-50 border border-gray-200 rounded overflow-hidden">
+                <img src="https://i.ibb.co/ZqHZtzq/551671036-18069684650467714-8588608791722201133-n.jpg" alt="Alto Ticket B2B Polidoro Home" class="w-full h-full object-cover">
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <!-- Frente 4: Conversa Direta -->
+   <div id="slide-7" class="slide p-0 bg-gray-50">
+    <div class="flex w-full h-full items-center flex-row-reverse">
+        <div class="w-1/2 px-16 text-left">
+            <p class="text-[0.65rem] uppercase tracking-widest text-gray-400 mb-6">Diferencial Estratégico</p>
+            <h2 class="title-font text-6xl leading-tight text-[#1a1a1a] mb-6">Curadoria &<br><span class="italic text-gray-400">Experience</span></h2>
+            <div class="editorial-line"></div>
+            <p class="font-light text-gray-600 text-sm mb-8 leading-relaxed">Não vendemos produtos, vendemos o cenário para as memórias da família. A curadoria é o filtro que garante a exclusividade.</p>
+            <div class="space-y-4">
+                <div>
+                    <h4 class="font-semibold text-gray-800 text-xs uppercase tracking-wider mb-1">Criação de Desejo (Storytelling)</h4>
+                    <p class="text-xs font-light text-gray-500">Cada peça é apresentada com uma história, um contexto de uso e uma proposta de valor estética clara.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-gray-800 text-xs uppercase tracking-wider mb-1">Embalagem & Unboxing</h4>
+                    <p class="text-xs font-light text-gray-500">O momento da entrega é a primeira experiência física com a marca no digital. Embalagens que reforçam o posicionamento de luxo.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-gray-800 text-xs uppercase tracking-wider mb-1">Fidelização High-End</h4>
+                    <p class="text-xs font-light text-gray-500">Mimos e atenção aos detalhes para clientes de recorrência (Vips), transformando compradoras em embaixadoras orgânicas.</p>
+                </div>
+            </div>
+        </div>
+        <div class="w-1/2 h-full p-4 pr-0">
+            <div class="h-full bg-white border border-gray-200 rounded overflow-hidden">
+                <img src="https://polidorohome.com.br/wp-content/uploads/2023/12/boleira-le-iris-marmore-verde-guatemal-3.jpg.webp" alt="Curadoria Polidoro Home" class="w-full h-full object-cover">
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <!-- Frente 5: Corporativo -->
+    <div id="slide-8" class="slide p-0 bg-white">
+    <div class="flex w-full h-full items-center">
+        <div class="w-1/2 px-16 text-left">
+            <p class="text-[0.65rem] uppercase tracking-widest text-gray-400 mb-6">Frente de Receita 05</p>
+            <h2 class="title-font text-6xl leading-tight text-[#1a1a1a] mb-6">Blindagem<br><span class="italic text-gray-400">Corporativa</span></h2>
+            <div class="editorial-line"></div>
+            <p class="font-light text-gray-600 text-sm mb-8 leading-relaxed">Foco concentrado no 2º semestre. Garantir injeção massiva de caixa B2B para não depender exclusivamente da guerra de tráfego do varejo em Novembro.</p>
+            <div class="space-y-4">
+                <div>
+                    <h4 class="font-semibold text-gray-800 text-xs uppercase tracking-wider mb-1">Prospecção de Caixas de Luxo</h4>
+                    <p class="text-xs font-light text-gray-500">Início ativo em Outubro. Montagem de portfólio de "Corporate Gifting" (Ex: Caixas de acrílico/madeira com espumante + petisqueiras).</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-gray-800 text-xs uppercase tracking-wider mb-1">Personalização e Tiragem</h4>
+                    <p class="text-xs font-light text-gray-500">Foco em tickets altos por volume. Atender construtoras de luxo, clínicas médicas premium e escritórios de advocacia que presenteiam seus diretores/clientes.</p>
+                </div>
+            </div>
+        </div>
+        <div class="w-1/2 h-full p-4 pl-0">
+            <div class="h-full bg-gray-50 border border-gray-200 rounded overflow-hidden">
+                <img src="https://polidorohome.com.br/wp-content/uploads/2025/12/1.jpg.webp" alt="Corporativo Polidoro Home" class="w-full h-full object-cover">
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <!-- SLIDE 9: GRÁFICO DE PIZZA (SHARE) - Agora sem dourado -->
+    <div id="slide-9" class="slide bg-gray-50">
+        <div class="max-w-6xl w-full mx-auto">
+            <h2 class="title-font text-4xl mb-16 text-center text-[#1a1a1a]">Share Financeiro de Frentes</h2>
+            
+            <div class="flex flex-col md:flex-row items-center justify-center gap-24">
+                <div class="w-1/2 flex justify-end">
+                    <div class="pie-chart-wrapper shadow-xl relative w-80 h-80 rounded-full">
+                        <div class="absolute inset-0 m-auto w-48 h-48 bg-gray-50 rounded-full shadow-inner flex items-center justify-center">
+                            <span class="title-font text-3xl text-gray-400">100%</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="w-1/2 flex flex-col gap-5 text-left">
+                    <!-- Valores todos em text-gray-800 e não mais text-gold-metallic -->
+                    <div class="flex items-start gap-4">
+                        <div class="w-3 h-3 rounded-full bg-[#1a1a1a] mt-1.5 flex-shrink-0"></div>
+                        <div>
+                            <p class="text-lg font-light text-gray-800">E-commerce <span class="font-semibold text-xs ml-2 text-gray-400 tracking-wider">30,0%</span></p>
+                            <p class="title-font text-2xl text-gray-800">R$ 290.000</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-3 h-3 rounded-full bg-[#4b5563] mt-1.5 flex-shrink-0"></div>
+                        <div>
+                            <p class="text-lg font-light text-gray-800">Eventos Físicos <span class="font-semibold text-xs ml-2 text-gray-400 tracking-wider">27,9%</span></p>
+                            <p class="title-font text-2xl text-gray-800">R$ 270.000</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-3 h-3 rounded-full bg-[#9ca3af] mt-1.5 flex-shrink-0"></div>
+                        <div>
+                            <p class="text-lg font-light text-gray-800">Alto Ticket B2B <span class="font-semibold text-xs ml-2 text-gray-400 tracking-wider">18,8%</span></p>
+                            <p class="title-font text-2xl text-gray-800">R$ 182.260</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-3 h-3 rounded-full bg-[#d1d5db] mt-1.5 flex-shrink-0"></div>
+                        <div>
+                            <p class="text-lg font-light text-gray-800">Conversa Direta <span class="font-semibold text-xs ml-2 text-gray-400 tracking-wider">17,1%</span></p>
+                            <p class="title-font text-2xl text-gray-800">R$ 165.000</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-3 h-3 rounded-full bg-[#e5e7eb] border border-gray-300 mt-1.5 flex-shrink-0"></div>
+                        <div>
+                            <p class="text-lg font-light text-gray-800">Corporativo <span class="font-semibold text-xs ml-2 text-gray-400 tracking-wider">6,2%</span></p>
+                            <p class="title-font text-2xl text-gray-800">R$ 60.000</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         CANAIS (3 SLIDES INDIVIDUAIS)
+         ========================================== -->
+    <!-- Canal 1: Digital Core (IG/TikTok) -->
+    <div id="slide-10" class="slide p-0 bg-white">
+    <div class="flex w-full h-full items-center">
+        <div class="w-1/2 px-16 text-left">
+            <p class="text-[0.65rem] uppercase tracking-widest text-gray-400 mb-6">Ecossistema de Canais</p>
+            <h2 class="title-font text-6xl leading-tight text-[#1a1a1a] mb-6">Digital<br><span class="italic text-gray-400">Core</span></h2>
+            <div class="editorial-line"></div>
+            <div class="space-y-6">
+                <div>
+                    <h4 class="font-semibold text-gray-800 text-sm uppercase tracking-wider mb-2">Instagram (A Vitrine)</h4>
+                    <p class="text-sm font-light text-gray-600 leading-relaxed">Não é apenas um catálogo, é a central de <em>Lifestyle</em>. Onde ancoramos o desejo imediato pelas peças utilitárias (bandejas, tábuas). Foco absoluto na estética da "mesa pronta" e na rotina aspiracional da Diretora Criativa.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-gray-800 text-sm uppercase tracking-wider mb-2">TikTok (Topo de Funil)</h4>
+                    <p class="text-sm font-light text-gray-600 leading-relaxed">Canal puramente focado em captação de novos públicos. A estratégia aqui é <strong>ASMR</strong> (sons de acrílico/vidro), montagens de mesa em POV (Point of View) e trends estéticas de decoração sem o "peso comercial" de venda direta.</p>
+                </div>
+            </div>
+        </div>
+        <div class="w-1/2 h-full p-4 pl-0">
+            <div class="h-full bg-gray-50 border border-gray-200 rounded overflow-hidden">
+                <img src="https://i.ibb.co/JjXWk1Hb/588507884-18543448384059047-6286718415636060151-n.jpg" alt="Digital Core Polidoro Home" class="w-full h-full object-cover">
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <!-- Canal 2: Relacionamento (WPP/Email) -->
+    <div id="slide-11" class="slide p-0 bg-gray-50">
+    <div class="flex w-full h-full items-center flex-row-reverse">
+        <div class="w-1/2 px-16 text-left">
+            <p class="text-[0.65rem] uppercase tracking-widest text-gray-400 mb-6">Ecossistema de Canais</p>
+            <h2 class="title-font text-6xl leading-tight text-[#1a1a1a] mb-6">Contato<br><span class="italic text-gray-400">Direto</span></h2>
+            <div class="editorial-line"></div>
+            <div class="space-y-6">
+                <div>
+                    <h4 class="font-semibold text-gray-800 text-sm uppercase tracking-wider mb-2">O Concierge (WhatsApp)</h4>
+                    <p class="text-sm font-light text-gray-600 leading-relaxed">Atendimento humanizado não para tirar dúvidas, mas para <strong>prestar consultoria</strong>. Envio de vídeos da peça no ateliê e suporte em medições para itens grandes. É a ferramenta principal para o fechamento do Alto Ticket (Mobiliário).</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-gray-800 text-sm uppercase tracking-wider mb-2">O Editorial (E-mail Marketing)</h4>
+                    <p class="text-sm font-light text-gray-600 leading-relaxed">Textos curtos. Imagens grandes. Os disparos devem se assemelhar a uma "revista digital" folheável (Lookbooks). Foco visual agudo para que a cliente compre pela estética, não pelo "Leia Mais".</p>
+                </div>
+            </div>
+        </div>
+        <div class="w-1/2 h-full p-4 pr-0">
+            <div class="h-full bg-white border border-gray-200 rounded overflow-hidden">
+                <img src="https://i.ibb.co/Wv4m1wLN/547791185-18068828819467714-561013867293927617-n.jpg" alt="Contato Direto Polidoro Home" class="w-full h-full object-cover">
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- Canal 3: Autoridade (UGC/Offline) -->
+    <div id="slide-12" class="slide p-0 bg-white">
+    <div class="flex w-full h-full items-center">
+        <div class="w-1/2 px-16 text-left">
+            <p class="text-[0.65rem] uppercase tracking-widest text-gray-400 mb-6">Ecossistema de Canais</p>
+            <h2 class="title-font text-6xl leading-tight text-[#1a1a1a] mb-6">Prova<br><span class="italic text-gray-400">Social</span></h2>
+            <div class="editorial-line"></div>
+            <div class="space-y-6">
+                <div>
+                    <h4 class="font-semibold text-gray-800 text-sm uppercase tracking-wider mb-2">Influência (Afiliadas Nativa)</h4>
+                    <p class="text-sm font-light text-gray-600 leading-relaxed">Em vez de Publis forçadas, usamos o sistema de "Afiliadas UGC". Influenciadoras ganham os produtos e geram links comissionados nativos, mostrando o produto em sua rotina real <strong>sem queimar a marca com cupons de desconto</strong>.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-gray-800 text-sm uppercase tracking-wider mb-2">Jornal Impresso (Offline)</h4>
+                    <p class="text-sm font-light text-gray-600 leading-relaxed">A tangibilização máxima do luxo. Materiais impressos de altíssima gramatura (Ex: Catálogo Bespoke e o Artbook Your Gallery) deixados estrategicamente em escritórios de parceiros, gerando o clássico marketing de mesa de centro.</p>
+                </div>
+            </div>
+        </div>
+        <div class="w-1/2 h-full p-4 pl-0">
+            <div class="h-full bg-gray-50 border border-gray-200 rounded overflow-hidden">
+                <img src="https://i.ibb.co/svZjNBVg/603016267-18079651130467714-2073031059831817183-n.jpg" alt="Prova Social Polidoro Home" class="w-full h-full object-cover">
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <!-- SLIDE 13: PLANEJAMENTO GERAL 2026 -->
+    <div id="slide-13" class="slide bg-gray-50">
+        <div class="max-w-7xl w-full mx-auto flex flex-col h-full justify-center pt-8">
+            <div class="flex justify-between items-end mb-6 px-2 border-b border-gray-200 pb-4">
+                <h2 class="title-font text-4xl text-[#1a1a1a]">Master Plan 2026</h2>
+                <span class="font-light text-xs uppercase tracking-widest text-gray-400">Roadmap Tático Mensal</span>
+            </div>
+
+            <div class="table-container shadow-md">
+                <table class="planning-table">
+                    <thead>
+                        <tr>
+                            <th>Mês</th>
+                            <th>Q</th>
+                            <th class="action-col">Ações & Campanhas (Faturamento)</th>
+                            <th class="event-col">Eventos Físicos</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td rowspan="2" class="month-cell">MAR</td><td class="quinzena-cell">Q1</td><td>Dia do Consumidor: Every Night is a Friday Night (Sushi).</td><td>Almoço com Clientes (Rest. Omakase).</td></tr>
+                        <tr><td class="quinzena-cell">Q2</td><td>Campanha Bespoke (Corian) + Ações Pronta Entrega de Páscoa.</td><td>-</td></tr>
+                        <tr><td rowspan="2" class="month-cell">ABR</td><td class="quinzena-cell">Q1</td><td><strong>Campanha Boleiras "Your Gallery"</strong> (O Grande Lançamento).</td><td>Evento Blumenau (Le Iris).</td></tr>
+                        <tr><td class="quinzena-cell">Q2</td><td>Lançamento Antecipado de Dia das Mães + FUP Cerimonialistas.</td><td>Almoço Mães / Boat Show Rio.</td></tr>
+                        <tr><td rowspan="2" class="month-cell">MAI</td><td class="quinzena-cell">Q1</td><td>Pico Varejo: Dia das Mães.</td><td>Evento Wellness (Talk).</td></tr>
+                        <tr><td class="quinzena-cell">Q2</td><td>Evasão Estoque + FUP Clientes de Barco (Boat Show).</td><td>Catarina Aviation.</td></tr>
+                        <tr><td rowspan="2" class="month-cell">JUN</td><td class="quinzena-cell">Q1</td><td><strong>Lançamento: Winter Collection.</strong></td><td>Grande Evento Winter.</td></tr>
+                        <tr><td class="quinzena-cell">Q2</td><td>Winter Collection (Manutenção).</td><td>-</td></tr>
+                        <tr><td rowspan="2" class="month-cell">JUL</td><td class="quinzena-cell">Q1</td><td>Tração Náutica + Venda residual Winter.</td><td>Marina Itajaí.</td></tr>
+                        <tr><td class="quinzena-cell">Q2</td><td>Lançamento: Dia dos Pais.</td><td>Almoço Clientes.</td></tr>
+                        <tr><td rowspan="2" class="month-cell">AGO</td><td class="quinzena-cell">Q1</td><td>Dia dos Pais.</td><td>-</td></tr>
+                        <tr><td class="quinzena-cell">Q2</td><td><strong>Lançamento: Coleção Acrílico / RZ</strong></td><td>Prospecção corporativa.</td></tr>
+                        <tr><td rowspan="2" class="month-cell">SET</td><td class="quinzena-cell">Q1</td><td>Coleção Acrílico. Dia do Cliente (15/09).</td><td>-</td></tr>
+                        <tr><td class="quinzena-cell">Q2</td><td><strong>Lançamento: Coleção Mobiliário (High Ticket).</strong></td><td>Workshop de Primavera.</td></tr>
+                        <tr><td rowspan="2" class="month-cell">OUT</td><td class="quinzena-cell">Q1</td><td>Mobiliário (Manutenção).</td><td>-</td></tr>
+                        <tr><td class="quinzena-cell">Q2</td><td>Venda massiva de Brindes Corporativos (Fechamentos B2B).</td><td>-</td></tr>
+                        <tr><td class="month-cell">NOV</td><td class="quinzena-cell">Total</td><td>Esquenta Natal + Black Friday Estratégica.</td><td>Evento Natal (Blumenau).</td></tr>
+                        <tr><td class="month-cell text-gray-800">DEZ</td><td class="quinzena-cell">Total</td><td class="font-bold text-gray-800">Four Christmas: O maior pico de tráfego.</td><td>Evento Encerramento (Floripa).</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 14: DIVISOR DEEP DIVES -->
+    <div id="slide-14" class="slide bg-[#1a1a1a] text-white">
+        <div class="flex flex-col items-center justify-center">
+            <h1 class="title-font text-6xl md:text-8xl mb-6 text-white italic">Deep Dives</h1>
+            <p class="text-xs font-semibold tracking-[0.4em] uppercase text-gray-400 border-t border-gray-700 pt-6">Estratégias de Março e Abril</p>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         DEEP DIVE 1: SUSHI (Friday Night)
+         ========================================== -->
+    <div id="slide-15" class="slide p-0">
+    <div class="flex w-full h-full items-center">
+        <div class="w-1/2 px-16 text-left">
+            <p class="text-[0.65rem] uppercase tracking-widest text-gray-400 mb-6">Campanha Março (Q1)</p>
+            <h2 class="title-font text-6xl leading-tight text-[#1a1a1a] mb-10">Every Night is<br>a <span class="italic">Friday Night</span></h2>
+            
+            <div class="editorial-line"></div>
+            
+            <h4 class="font-semibold text-gray-800 text-xs uppercase tracking-wider mb-2 mt-8">O Conceito</h4>
+            <p class="font-light text-gray-600 text-sm mb-6 leading-relaxed">Fugir da estética massiva de "Semana do Consumidor". Vamos educar a cliente a parar de guardar as peças bonitas (Linha Sushi) "só para visitas". É sobre transformar o delivery de terça-feira em um luxo pessoal.</p>
+            
+            <h4 class="font-semibold text-gray-800 text-xs uppercase tracking-wider mb-2">Meta Financeira</h4>
+            <p class="title-font text-3xl text-gray-800">R$ 40.000</p>
+        </div>
+        <div class="w-1/2 h-full p-4 pl-0">
+            <div class="h-full bg-gray-50 border border-gray-200 rounded overflow-hidden">
+                <img src="https://i.ibb.co/7t7Tt0dv/Gemini-Generated-Image-iyqocyiyqocyiyqo.png" alt="Deep Dive Sushi - Friday Night" class="w-full h-full object-cover">
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <div id="slide-16" class="slide bg-white">
+        <div class="max-w-5xl w-full mx-auto text-left">
+            <h2 class="title-font text-4xl mb-12 text-[#1a1a1a] border-b border-gray-200 pb-6">Friday Night: A Mecânica</h2>
+            
+            <div class="grid md:grid-cols-2 gap-16">
+                <div>
+                    <h3 class="title-font text-2xl mb-4 text-gray-400 italic">No Digital</h3>
+                    <p class="font-bold text-xs uppercase tracking-widest text-[#1a1a1a] mb-2 mt-6">Upsell Elegante</p>
+                    <p class="font-light text-sm text-gray-600 mb-6">Oferecemos 10% OFF em peças avulsas, mas destravamos <strong>15% OFF</strong> apenas se ela levar a composição visual completa. Incentiva o aumento de ticket sem punir quem só quer uma peça.</p>
+                    <p class="font-bold text-xs uppercase tracking-widest text-[#1a1a1a] mb-2">Frete Oculto</p>
+                    <p class="font-light text-sm text-gray-600">Categoria secreta liberando frete para produtos não promocionados, impulsionando a conversão lateral.</p>
+                </div>
+                <div class="pl-8 border-l border-gray-100">
+                    <h3 class="title-font text-2xl mb-4 text-[#1a1a1a] italic">Imersão Física</h3>
+                    <p class="font-light text-sm text-gray-600 mb-6">O tradicional almoço de clientes será migrado para um <strong>Restaurante Omakase Premium</strong> de luz baixa e ambiente fechado.</p>
+                    <ul class="font-light text-sm text-gray-600 space-y-3">
+                        <li>— Experiência tátil conectada à campanha.</li>
+                        <li>— Venda a pronta-entrega com estoque no local.</li>
+                        <li>— Foco em fotografia de lifestyle gerada pelas próprias clientes.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="slide-17" class="slide bg-gray-50">
+    <div class="max-w-5xl w-full mx-auto text-center flex flex-col items-center">
+        <h2 class="title-font text-4xl mb-6 text-[#1a1a1a]">Checklist Operacional</h2>
+        <p class="font-light text-sm text-gray-500 mb-10 max-w-lg">O backstage da campanha exige alinhar o físico com o digital. A curadoria do evento Omakase define o tom das vendas da semana.</p>
+        
+        <button class="btn-editorial" onclick="document.getElementById('modal-sushi').classList.add('active')">
+            Ver Checklist Completo (Sushi)
+        </button>
+        
+        <div class="flex gap-6 mt-16 w-full max-w-3xl h-64">
+            <div class="flex-1 bg-white border border-gray-200 rounded overflow-hidden shadow-sm">
+                <img src="https://i.ibb.co/WNSwQ5fM/578252776e3ae6f3ea347a10ff30988e.jpg" alt="Bandeja Sushi" class="w-full h-full object-cover">
+            </div>
+            
+            <div class="flex-1 bg-white border border-gray-200 rounded overflow-hidden shadow-sm">
+                <img src="https://i.ibb.co/Y7HpVd4h/a822c155a24982fee16eae27de82c148.jpg" alt="Detalhes Omakase" class="w-full h-full object-cover">
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- ==========================================
+         DEEP DIVE 2: BESPOKE + PÁSCOA
+         ========================================== -->
+    <div id="slide-18" class="slide p-0 bg-white">
+    <div class="flex w-full min-h-[85vh] items-center flex-row-reverse">
+        
+        <div class="w-1/2 pl-12 pr-16 text-left">
+            <p class="text-[0.65rem] uppercase tracking-widest text-gray-400 mb-6">Campanha Março (Q2)</p>
+            <h2 class="title-font text-5xl leading-tight text-[#1a1a1a] mb-6">Campanha Bespoke <span class="italic text-gray-400">(Corian)</span></h2>
+            
+            <div class="editorial-line"></div>
+            
+            <h4 class="font-semibold text-gray-800 text-xs uppercase tracking-wider mb-2 mt-6">Posicionamento B2B</h4>
+            <p class="font-light text-gray-600 text-sm mb-6">Upgrade de material da linha de café da manhã para <strong>Corian</strong>. Sai o rústico, entra o design higiênico e modernista.</p>
+            
+            <h4 class="font-semibold text-gray-800 text-xs uppercase tracking-wider mb-2">Ação Proativa</h4>
+            <p class="font-light text-gray-600 text-sm mb-6">Criação de Catálogo PDF de luxo exclusivo para a PO (Márcia) prospectar sua carteira de clientes de alto padrão 1a1, gerando demanda qualificada independente do Instagram.</p>
+
+            <h4 class="font-semibold text-gray-800 text-xs uppercase tracking-wider mb-2">Meta Financeira</h4>
+            <p class="title-font text-3xl text-gray-800">R$ 50.000 <span class="text-sm text-gray-400 font-sans tracking-widest">(Est.)</span></p>
+        </div>
+
+        <div class="w-1/2 p-12 flex justify-center items-center">
+            <div class="w-full max-w-md aspect-square rounded-full overflow-hidden shadow-lg border-2 border-gray-100">
+                <img 
+                    src="https://polidorohome.com.br/wp-content/uploads/2023/12/1.png.webp" 
+                    alt="Linha Corian Lifestyle" 
+                    class="w-full h-full object-cover"
+                >
+            </div>
+        </div>
+        
+    </div>
+</div>
+
+    <div id="slide-19" class="slide bg-white">
+        <div class="max-w-5xl w-full mx-auto text-left">
+            <h2 class="title-font text-4xl mb-12 text-[#1a1a1a] border-b border-gray-200 pb-6">Ação Tática: Páscoa</h2>
+            
+            <p class="font-light text-gray-600 mb-10 text-base max-w-3xl">Estratégia paralela e ágil focada em girar estoque de pronta-entrega (mesa matinal) usando extrema urgência logística.</p>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="p-6 border border-gray-100 rounded">
+                    <h3 class="title-font text-2xl mb-3 text-gray-400 italic">01. O Pilar UGC</h3>
+                    <p class="font-light text-sm text-gray-600">Parceria de influência. A criadora fará a montagem real da mesa na casa dela, servindo como âncora visual (ads/TikTok) de forma nativa e não comercial.</p>
+                </div>
+                <div class="p-6 border border-gray-100 rounded">
+                    <h3 class="title-font text-2xl mb-3 text-gray-400 italic">02. Bastidores</h3>
+                    <p class="font-light text-sm text-gray-600">Gravação de b-rolls e GIFs animados direto do Ateliê com iPhone, humanizando os emails.</p>
+                </div>
+                <div class="p-6 border border-gray-100 bg-gray-50 rounded">
+                    <h3 class="title-font text-2xl mb-3 text-[#1a1a1a] italic">03. O Gatilho</h3>
+                    <p class="font-light text-sm text-gray-600">Comunicação no WhatsApp totalmente focada no "Prazo Limite". A urgência não é desconto, é a transportadora entregar antes de domingo.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="slide-20" class="slide bg-gray-50">
+        <div class="max-w-5xl w-full mx-auto text-center flex flex-col items-center">
+            <h2 class="title-font text-4xl mb-6 text-[#1a1a1a]">Checklist Tático (B2B + Varejo)</h2>
+            <p class="font-light text-sm text-gray-500 mb-10 max-w-lg">Operar B2B (Móveis) e B2C (Páscoa) na mesma quinzena exige foco logístico e de produção visual segmentada.</p>
+            
+            <button class="btn-editorial" onclick="document.getElementById('modal-bespoke').classList.add('active')">
+                Ver Checklist Completo (Bespoke + Páscoa)
+            </button>
+            
+            <div class="mt-16 w-full max-w-2xl h-64">
+                <div class="w-full h-full bg-white border border-gray-200 rounded overflow-hidden shadow-sm">
+                    <img src="https://polidorohome.com.br/wp-content/uploads/2023/12/bandeja-frios-5-easy-resize.com-.jpg.webp" alt="Moodboard Consolidado Março" class="w-full h-full object-cover">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         DEEP DIVE 3: BOLEIRAS (Your Gallery)
+         ========================================== -->
+    <div id="slide-21" class="slide p-0 bg-white">
+        <div class="flex w-full h-full items-center">
+            <div class="w-[45%] px-16 text-left flex flex-col justify-center bg-gray-50 h-full border-r border-gray-200">
+                <p class="text-[0.65rem] uppercase tracking-widest text-gray-400 mb-6">A Celebração de 5 Anos | Abril</p>
+                <h2 class="title-font text-[5rem] leading-[0.9] text-[#1a1a1a] mb-6 italic">Your<br>Gallery</h2>
+                <div class="editorial-line mb-8"></div>
+                <p class="font-light text-gray-600 text-sm">A boleira deixa de ser apenas um utilitário de mesa e transcende para o patamar de arte colecionável.</p>
+            </div>
+            <div class="w-[55%] h-full p-8 pl-0 bg-white">
+                <div class="h-full w-full bg-white border border-gray-100 shadow-sm rounded overflow-hidden">
+                    <img src="https://i.ibb.co/ksD448ck/Whats-App-Image-2026-01-14-at-13-51-22.jpg" alt="Your Gallery Hero" class="w-full h-full object-cover">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="slide-22" class="slide bg-white">
+        <div class="max-w-6xl w-full mx-auto text-left">
+            <h2 class="title-font text-5xl mb-16 text-[#1a1a1a] text-center">A Gamificação do Luxo</h2>
+            
+            <div class="flex flex-col gap-10">
+                <div class="step-card flex md:flex-row flex-col gap-8 items-start">
+                    <div class="md:w-1/3">
+                        <h3 class="title-font text-2xl mb-2 text-[#1a1a1a]">01. O Propósito</h3>
+                        <p class="font-bold text-[0.6rem] uppercase tracking-widest text-gray-400 mb-2">Mudança de Percepção</p>
+                    </div>
+                    <div class="md:w-2/3">
+                        <p class="font-light text-sm text-gray-600">A cliente assume o papel de <em>Curadora</em> da sua galeria em casa. Isso cria uma barreira psicológica que impede que ela compare nosso preço com boleiras de vidro comuns, viabilizando a meta de R$ 82k no mês.</p>
+                    </div>
+                </div>
+                
+                <div class="step-card flex md:flex-row flex-col gap-8 items-start">
+                    <div class="md:w-1/3">
+                        <h3 class="title-font text-2xl mb-2 text-[#1a1a1a] italic">02. O Artbook</h3>
+                        <p class="font-bold text-[0.6rem] uppercase tracking-widest text-gray-400 mb-2">Sentimento de Posse</p>
+                    </div>
+                    <div class="md:w-2/3">
+                        <p class="font-light text-sm text-gray-600">Nós enviamos o livro físico "Your Gallery" e "Selos de Autenticidade". A cliente assina a primeira página ("Curadoria Oficial de: ____"), criando conexão e posse emocional imediata sobre a marca.</p>
+                    </div>
+                </div>
+
+                <div class="step-card flex md:flex-row flex-col gap-8 items-start">
+                    <div class="md:w-1/3">
+                        <h3 class="title-font text-2xl mb-2 text-[#1a1a1a]">03. O Gatilho</h3>
+                        <p class="font-bold text-[0.6rem] uppercase tracking-widest text-gray-800 mb-2">Efeito Zeigarnik</p>
+                    </div>
+                    <div class="md:w-2/3">
+                        <p class="font-light text-sm text-gray-600">A página da <strong>edição limitada inédita</strong> tem fundo escuro com o selo delineado em hot stamping. Ver esse espaço nobre vazio enquanto cola selos antigos ativa a urgência psicológica de completar o álbum.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Novo Slide: Componentes Físicos -->
+    <div id="slide-23" class="slide bg-gray-50">
+        <div class="max-w-7xl w-full mx-auto text-center">
+            <h2 class="title-font text-4xl mb-4 text-[#1a1a1a]">A Materialização da Campanha</h2>
+            <p class="font-light text-sm text-gray-500 mb-12">Os ativos físicos responsáveis por gerar a retenção e o desejo (Gamificação).</p>
+            
+            <div class="grid md:grid-cols-3 gap-6 h-[50vh]">
+                <div class="bg-white border border-gray-200 shadow-sm rounded overflow-hidden">
+                    <img src="https://i.ibb.co/7qXhYpy/Gemini-Generated-Image-3jh8y53jh8y53jh8.png" alt="Artbook Your Gallery" class="w-full h-full object-cover">
+                </div>
+                <div class="bg-white border border-gray-200 shadow-sm rounded overflow-hidden">
+                    <img src="https://i.ibb.co/4nWDkR7g/Captura-de-Tela-2026-02-25-a-s-17-52-05.png" alt="Selos Hot Stamping" class="w-full h-full object-cover">
+                </div>
+                <div class="bg-white border border-gray-200 shadow-sm rounded overflow-hidden">
+                    <img src="https://i.ibb.co/ns3t1Nr8/Captura-de-Tela-2026-02-25-a-s-17-52-15.png" alt="Página de Curadoria" class="w-full h-full object-cover">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="slide-242" class="slide p-0 bg-white">
+        <div class="flex w-full h-full items-center">
+            <div class="w-[45%] px-16 text-left flex flex-col justify-center bg-gray-50 h-full border-r border-gray-200">
+                <p class="text-[0.65rem] uppercase tracking-widest text-gray-400 mb-6">Lançamento Exclusivo | Edição de Colecionador</p>
+                <h2 class="title-font text-[5rem] leading-[0.9] text-[#1a1a1a] mb-6 italic">The New<br>Queen</h2>
+                <div class="editorial-line mb-8"></div>
+                <p class="font-light text-gray-600 text-sm">
+                    A peça central que redefine o conceito de majestade à mesa. Design escultural em mármore nobre, feita para ser a protagonista absoluta de qualquer celebração.
+                </p>
+            </div>
+            
+            <div class="w-[55%] h-full p-12 pl-0 bg-white flex items-center justify-center">
+                <div class="h-[90%] aspect-[2/3] bg-gray-50 border border-gray-100 shadow-xl rounded overflow-hidden">
+                    <img src="https://i.ibb.co/mVZgxzRH/Gemini-Generated-Image-c1q3jac1q3jac1q3.png" alt="The New Queen Hero Vertical" class="w-full h-full object-cover">
+                </div>
+            </div>
+        </div>
+    </div>
+
+   <div id="slide-252" class="slide p-0 bg-white">
+        <div class="flex w-full h-full items-center">
+            <div class="w-[45%] px-16 text-left flex flex-col justify-center bg-gray-50 h-full border-r border-gray-200">
+                <p class="text-[0.65rem] uppercase tracking-widest text-gray-400 mb-6">Experience Design | Abril</p>
+                <h2 class="title-font text-[4.5rem] leading-[0.9] text-[#1a1a1a] mb-6 italic">Limited Edition<br>Experience</h2>
+                <div class="editorial-line mb-8"></div>
+                <p class="font-light text-gray-600 text-sm">
+                    Itens colecionáveis, estratégia de gamificação e um produto novíssimo em edição limitada. The Perfect Polidoro Home Experience.
+                </p>
+            </div>
+
+            
+            
+            <div class="w-[55%] h-full p-12 pl-0 bg-white flex items-center justify-center">
+                <div class="h-[90%] aspect-[2/3] bg-gray-50 border border-gray-100 shadow-xl rounded overflow-hidden">
+                    <img src="https://i.ibb.co/YBsWswyb/Gemini-Generated-Image-3o9i123o9i123o9i.png" alt="Limited Edition Experience Vertical" class="w-full h-full object-cover">
+                </div>
+            </div>
+        </div>
+    </div>
+
+      <div id="slide-262" class="slide p-0 bg-white">
+        <div class="flex w-full h-full items-center">
+            <div class="w-[45%] px-16 text-left flex flex-col justify-center bg-gray-50 h-full border-r border-gray-200">
+                <p class="text-[0.65rem] uppercase tracking-widest text-gray-400 mb-6">Experience Design | Abril</p>
+                <h2 class="title-font text-[4.5rem] leading-[0.9] text-[#1a1a1a] mb-6 italic">Limited Edition<br>Experience</h2>
+                <div class="editorial-line mb-8"></div>
+                <p class="font-light text-gray-600 text-sm">
+                    Itens colecionáveis, estratégia de gamificação e um produto novíssimo em edição limitada. The Perfect Polidoro Home Experience.
+                </p>
+            </div>
+            
+            <div class="w-[55%] h-full p-12 pl-0 bg-white flex items-center justify-center">
+                <div class="h-[90%] aspect-[2/3] bg-gray-50 border border-gray-100 shadow-xl rounded overflow-hidden">
+                    <img src="https://i.ibb.co/VWg8CtgL/Gemini-Generated-Image-39kbcu39kbcu39kb.png" alt="Limited Edition Experience 02" class="w-full h-full object-cover">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="slide-24" class="slide bg-white">
+        <div class="max-w-6xl w-full mx-auto text-center">
+            <h2 class="title-font text-4xl mb-12 text-[#1a1a1a] border-b border-gray-200 inline-block pb-4 px-8">Roadmap de Lançamento</h2>
+            
+            <div class="grid md:grid-cols-3 gap-6 text-left mt-8">
+                <div class="bg-gray-50 p-8 rounded border border-gray-100 shadow-sm relative overflow-hidden">
+                    <span class="absolute top-0 right-0 text-[5rem] font-serif opacity-5 leading-none -mt-4">1</span>
+                    <h4 class="font-semibold text-[#1a1a1a] text-sm uppercase mb-3 tracking-widest">Cavalo de Troia</h4>
+                    <div class="editorial-line !my-4 !w-12"></div>
+                    <p class="text-xs font-light text-gray-600 leading-relaxed">No final de Março, a equipe contacta VIPs para "atualização cadastral". O Artbook é enviado secretamente por correio *antes* da campanha existir no digital.</p>
+                </div>
+                
+                <div class="bg-gray-50 p-8 rounded border border-gray-100 shadow-sm relative overflow-hidden">
+                    <span class="absolute top-0 right-0 text-[5rem] font-serif opacity-5 leading-none -mt-4">2</span>
+                    <h4 class="font-semibold text-[#1a1a1a] text-sm uppercase mb-3 tracking-widest">A Inauguração</h4>
+                    <div class="editorial-line !my-4 !w-12"></div>
+                    <p class="text-xs font-light text-gray-600 leading-relaxed">Site entra no ar. Afiliadas soltam vídeos ASMR assinando os livros, colando os selos e divulgando os links comissionados da nova boleira.</p>
+                </div>
+                
+                <div class="bg-[#1a1a1a] text-white p-8 rounded shadow-lg relative overflow-hidden">
+                    <span class="absolute top-0 right-0 text-[5rem] font-serif opacity-10 leading-none -mt-4">3</span>
+                    <h4 class="font-semibold text-white text-sm uppercase mb-3 tracking-widest">FUP (Fechamento)</h4>
+                    <div class="editorial-line !bg-gray-600 !my-4 !w-12"></div>
+                    <p class="text-xs font-light text-gray-300 leading-relaxed">3 dias após o correio confirmar a entrega, a equipe pergunta no WPP: <em>"Conta para nós, qual selo faltou?"</em>. Fechamento da venda ativado na emoção.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   <div id="slide-25" class="slide bg-gray-50">
+    <div class="max-w-5xl w-full mx-auto text-center flex flex-col items-center">
+        <h2 class="title-font text-4xl mb-6 text-[#1a1a1a]">Setup "Your Gallery"</h2>
+        <p class="font-light text-sm text-gray-500 mb-10 max-w-lg">Esta campanha exige logística de material gráfico antecipada e alinhamento milimétrico de tracking do correio com a equipe comercial.</p>
+        
+        <button class="btn-editorial" onclick="document.getElementById('modal-boleiras').classList.add('active')">
+            Ver Checklist Completo (Boleiras)
+        </button>
+        
+        <div class="mt-16 w-full max-w-4xl h-64 flex gap-6">
+            <div class="w-1/3 bg-white">
+                <img src="https://polidorohome.com.br/wp-content/uploads/2023/12/boleira-alain-ducasse-carrara-easy-resiz.jpg.webp" 
+                     alt="Setup Afiliadas ASMR" 
+                     class="w-full h-full object-cover">
+            </div>
+            <div class="w-2/3 bg-white">
+                <img src="https://polidorohome.com.br/wp-content/uploads/2023/12/34.jpg.webp" 
+                     alt="Página Escura Limitada do Livro" 
+                     class="w-full h-full object-cover">
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <!-- ==========================================
+         SLIDE 26 & 27: CALENDÁRIO S2 (Completo)
+         ========================================== -->
+    <div id="slide-26" class="slide bg-white">
+        <div class="max-w-6xl w-full mx-auto text-left">
+            <div class="border-b border-gray-200 pb-4 mb-8 flex items-end justify-between">
+                <h2 class="title-font text-4xl text-[#1a1a1a]">Calendário de Sustentação</h2>
+                <span class="font-light text-xs uppercase tracking-widest text-gray-400">Maio a Agosto</span>
+            </div>
+            <div class="grid md:grid-cols-4 gap-4">
+                <div class="bg-gray-50 p-6 border border-gray-100 shadow-sm border-t-2 border-t-[#1a1a1a]">
+                    <p class="font-serif italic text-gray-400 mb-2">Maio</p>
+                    <h3 class="font-bold text-sm uppercase tracking-widest text-[#1a1a1a] mb-2">Dia das Mães</h3>
+                    <p class="font-light text-xs text-gray-600">Pico varejista clássico, com Almoço VIP para antecipação e evento de Mães focado em Wellness (Talk de Saúde com Dra. Cris).</p>
+                </div>
+                <div class="bg-gray-50 p-6 border border-gray-100 shadow-sm border-t-2 border-t-gray-300">
+                    <p class="font-serif italic text-gray-400 mb-2">Maio (Apoio)</p>
+                    <h3 class="font-bold text-sm uppercase tracking-widest text-[#1a1a1a] mb-2">Náutica / Aviação</h3>
+                    <p class="font-light text-xs text-gray-600">Participação institucional no Catarina Aviation. Stock Out estratégico. Follow-Up pesado e 1a1 dos clientes prospectados no Boat Show Rio/SP.</p>
+                </div>
+                <div class="bg-gray-50 p-6 border border-gray-100 shadow-sm border-t-2 border-t-gray-500">
+                    <p class="font-serif italic text-gray-400 mb-2">Junho / Julho</p>
+                    <h3 class="font-bold text-sm uppercase tracking-widest text-[#1a1a1a] mb-2">Winter Collection</h3>
+                    <p class="font-light text-xs text-gray-600">O maior lançamento presencial do ano (Dots ou Thais). Grande evento com talk. Foco em receber no inverno, utilitários pesados e prospecção na Marina Itajaí.</p>
+                </div>
+                <div class="bg-gray-50 p-6 border border-gray-100 shadow-sm border-t-2 border-t-gray-700">
+                    <p class="font-serif italic text-gray-400 mb-2">Agosto</p>
+                    <h3 class="font-bold text-sm uppercase tracking-widest text-[#1a1a1a] mb-2">Pais + RZ / Acrílico</h3>
+                    <p class="font-light text-xs text-gray-600">Lançamento Col. Acrílico / RZ. Design modernista para Dia dos Pais. Contato com clientes de barco e prospecção inicial corporativa.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="slide-27" class="slide bg-white">
+        <div class="max-w-6xl w-full mx-auto text-left">
+            <div class="border-b border-gray-200 pb-4 mb-8 flex items-end justify-between">
+                <h2 class="title-font text-4xl text-[#1a1a1a]">A Reta Final</h2>
+                <span class="font-light text-xs uppercase tracking-widest text-gray-400">Setembro a Dezembro</span>
+            </div>
+            <div class="grid md:grid-cols-4 gap-4">
+                <div class="bg-gray-50 p-6 border border-gray-100 shadow-sm border-t-2 border-t-[#1a1a1a]">
+                    <p class="font-serif italic text-gray-400 mb-2">Setembro</p>
+                    <h3 class="font-bold text-sm uppercase tracking-widest text-[#1a1a1a] mb-2">Mobiliário / VIP</h3>
+                    <p class="font-light text-xs text-gray-600">High Ticket puro. Workshop focado na Primavera. Lançamento da Coleção de Mobiliário com atendimento WPP Concierge.</p>
+                </div>
+                <div class="bg-gray-50 p-6 border border-gray-100 shadow-sm border-t-2 border-t-[#1a1a1a]">
+                    <p class="font-serif italic text-gray-400 mb-2">Outubro</p>
+                    <h3 class="font-bold text-sm uppercase tracking-widest text-[#1a1a1a] mb-2">B2B Corporativo</h3>
+                    <p class="font-light text-xs text-gray-600">Fechamentos massivos B2B de caixas acrílicas e brindes de luxo para empresas, garantindo o faturamento antes do Black Friday.</p>
+                </div>
+                <div class="bg-[#1a1a1a] text-white p-6 border border-gray-800 shadow-sm">
+                    <p class="font-serif italic text-gray-400 mb-2">Novembro</p>
+                    <h3 class="font-bold text-sm uppercase tracking-widest text-white mb-2">Pré-Natal & BF</h3>
+                    <p class="font-light text-xs text-gray-400">Esquenta de Black Friday estratégico focado no giro de estoque parado. Início das vendas de Natal (Evento em Blumenau).</p>
+                </div>
+                <div class="bg-red-50 p-6 border border-red-100 shadow-sm border-t-2 border-t-red-800">
+                    <p class="font-serif italic text-red-900 mb-2">Dezembro</p>
+                    <h3 class="font-bold text-sm uppercase tracking-widest text-red-900 mb-2">Four Christmas</h3>
+                    <p class="font-light text-xs text-red-900">O auge volumétrico do site. Kits de presentes de baixo atrito. Grande almoço de encerramento em Floripa para agradecimento VIP.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         SLIDE 28: ENCERRAMENTO
+         ========================================== -->
+    <div id="slide-28" class="slide bg-gray-50">
+         <div class="text-center">
+            <img src="https://polidorohome.com.br/wp-content/uploads/2023/12/logopolidorohome.svg" alt="Logo" class="logo-svg mb-10 mx-auto w-40 opacity-40">
+            <p class="font-light tracking-[0.4em] uppercase text-xs text-gray-400 mb-4">Master Plan Finalizado</p>
+            <h1 class="title-font text-5xl md:text-7xl mb-8 text-[#1a1a1a]">Rumo ao<br><span class="italic text-gray-800">Primeiro Milhão.</span></h1>
+            <p class="text-sm font-light mb-12 max-w-lg mx-auto text-gray-500">
+                O direcionamento está blindado. A meta agora depende da excelência na execução tática de cada canal.
+            </p>
+            <button id="approve-button" class="btn-editorial" style="padding: 16px 40px; font-size: 1rem;">
+                Aprovar & Lançar
+            </button>
+        </div>
+    </div>
+
+    <!-- NAV ARROWS -->
+    <div id="prev" class="nav-arrow"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg></div>
+    <div id="next" class="nav-arrow"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></div>
+    <div id="slide-counter" class="slide-counter"></div>
+
+    <!-- MODALS (Checklists Completos) -->
+    
+    <!-- Sushi Modal -->
+    <div id="modal-sushi" class="modal-overlay">
+        <div class="modal-box">
+            <div class="close-btn" onclick="document.getElementById('modal-sushi').classList.remove('active')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></div>
+            <h3 class="title-font text-4xl mb-2 text-[#1a1a1a]">Sushi (Março Q1)</h3>
+            <p class="font-light text-sm text-gray-500 mb-6">Checklist Operacional Completo</p>
+            
+            <h4 class="checklist-category">Digital & E-commerce</h4>
+            <div class="space-y-1 mb-6">
+                <label class="checklist-item"><input type="checkbox"><span class="checklist-text">Definir e cadastrar os SKUs exatos que compõem o Combo 15% (Bandeja, Nozoki, Descansos)</span></label>
+                <label class="checklist-item"><input type="checkbox"><span class="checklist-text">Configurar script de desconto automático no Shopify no carrinho</span></label>
+                <label class="checklist-item"><input type="checkbox"><span class="checklist-text">Configurar categoria oculta com regra de Frete Grátis para cross-sell</span></label>
+                <label class="checklist-item"><input type="checkbox"><span class="checklist-text">Atualizar banners da home page do site para o mood "Friday Night"</span></label>
+            </div>
+
+            <h4 class="checklist-category">Conteúdo & Mídia</h4>
+            <div class="space-y-1 mb-6">
+                <label class="checklist-item"><input type="checkbox"><span class="checklist-text">Gravar Reels "Delivery Setup" em casa (Foco em luz baixa, vinho, mood relax)</span></label>
+                <label class="checklist-item"><input type="checkbox"><span class="checklist-text">Selecionar fotos de lifestyle das próprias clientes para usar nos Stories</span></label>
+                <label class="checklist-item"><input type="checkbox"><span class="checklist-text">Elaborar e agendar disparo de E-mail Marketing focado no visual (Lookbook)</span></label>
+                <label class="checklist-item"><input type="checkbox"><span class="checklist-text">Definir orçamento e subir campanhas de tráfego pago (Meta Ads) com vídeo UGC</span></label>
+            </div>
+
+            <h4 class="checklist-category">Físico & Relacionamento</h4>
+            <div class="space-y-1">
+                <label class="checklist-item"><input type="checkbox"><span class="checklist-text">Mapear e definir a Lista de Convidadas VIP do WPP</span></label>
+                <label class="checklist-item"><input type="checkbox"><span class="checklist-text">Entrar em contato, convidar e confirmar presenças</span></label>
+                <label class="checklist-item"><input type="checkbox"><span class="checklist-text">Reservar restaurante Omakase e aprovar menu/custo fechado</span></label>
+                <label class="checklist-item"><input type="checkbox"><span class="checklist-text">Separar e faturar estoque físico que será levado para o evento (Pronta-entrega)</span></label>
+                <label class="checklist-item"><input type="checkbox"><span class="checklist-text">Revisar e preparar embalagens (caixas, laços, sacolas) para entrega imediata no local</span></label>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bespoke/Páscoa Modal -->
+    <div id="modal-bespoke" class="modal-overlay">
+        <div class="modal-box">
+            <div class="close-btn" onclick="document.getElementById('modal-bespoke').classList.remove('active')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></div>
+            <h3 class="title-font text-4xl mb-2 text-[#1a1a1a]">Bespoke + Páscoa (Março Q2)</h3>
+            <p class="font-light text-sm text-gray-500 mb-6">Checklist Operacional Completo</p>
+            
+            <h4 class="checklist-category">B2B Bespoke (Corian)</h4>
+            <div class="space-y-1 mb-6">
+                <label class="checklist-item"><input type="checkbox"><span class="checklist-text">Shooting fotográfico das peças em Corian (Clean/Luminoso, destacando textura)</span></label>
+                <label class="checklist-item"><input type="checkbox"><span class="checklist-text">Diagramação do Catálogo PDF Bespoke em Alta Resolução</span></label>
+                <label class="checklist-item"><input type="checkbox"><span class="checklist-text">Impressão de algumas unidades físicas do PDF para distribuição presencial</span></label>
+                <label class="checklist-item"><input type="checkbox"><span class="checklist-text">Reunião de alinhamento, briefing e definição de metas com a PO (Márcia)</span></label>
+                <label class="checklist-item"><input type="checkbox"><span class="checklist-text">Criar e aprovar o script de abordagem que a Márcia usará com seus clientes</span></label>
+                <label class="checklist-item"><input type="checkbox"><span class="checklist-text">Gravar vídeo colaborativo (Collab) validando a autoridade do material</span></label>
+            </div>
+
+            <h4 class="checklist-category">Tática Varejo (Páscoa)</h4>
+            <div class="space-y-1 mb-6">
+                <label class="checklist-item"><input type="checkbox"><span class="checklist-text">Contagem de Inventário: Mapear peças exatas de café da manhã em Pronta-Entrega</span></label>
+                <label class="checklist-item"><input type="checkbox"><span class="checklist-text">Mapeamento logístico: Definir a Data Limite (Deadline) de envio dos correios</span></label>
+                <label class="checklist-item"><input type="checkbox"><span class="checklist-text">Gravar B-rolls no Ateliê com iPhone (bastidores embalando) para virarem GIFs no E-mail</span></label>
+                <label class="checklist-item"><input type="checkbox"><span class="checklist-text">Programar 3 E-mails focados no gatilho de "Urgência Logística"</span></label>
+            </div>
+
+            <h4 class="checklist-category">Influência (Páscoa)</h4>
+            <div class="space-y-1">
+                <label class="checklist-item"><input type="checkbox"><span class="checklist-text">Fechar acordo e assinar termos com a influenciadora selecionada</span></label>
+                <label class="checklist-item"><input type="checkbox"><span class="checklist-text">Enviar peças do acervo para a casa da influenciadora com antecedência</span></label>
+                <label class="checklist-item"><input type="checkbox"><span class="checklist-text">Aprovar o roteiro/conceito (Montagem real da mesa de Páscoa dela)</span></label>
+                <label class="checklist-item"><input type="checkbox"><span class="checklist-text">Subir o vídeo UGC da influenciadora em campanhas de Ads</span></label>
+            </div>
+        </div>
+    </div>
+
+    <!-- Boleiras Modal -->
+    <div id="modal-boleiras" class="modal-overlay">
+        <div class="modal-box">
+            <div class="close-btn" onclick="document.getElementById('modal-boleiras').classList.remove('active')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></div>
+            <h3 class="title-font text-4xl mb-2 text-[#1a1a1a]">Boleiras (Abril)</h3>
+            <p class="font-light text-sm text-gray-500 mb-6">Checklist Operacional Completo</p>
+            
+            <h4 class="checklist-category">Fase 1: O Cavalo de Troia (Físico)</h4>
+            <div class="space-y-1 mb-6">
+                <label class="checklist-item"><input type="checkbox"><span class="checklist-text">Revisão final e aprovação de prova gráfica do Artbook "Your Gallery"</span></label>
+                <label class="checklist-item"><input type="checkbox"><span class="checklist-text">Aprovação da prova de corte dos Selos Adesivos em Hot Stamping</span></label>
+                <label class="checklist-item"><input type="checkbox"><span class="checklist-text">Mapeamento ERP: Filtrar clientes que já possuem 2 ou mais boleiras</span></label>
+                <label class="checklist-item"><input type="checkbox"><span class="checklist-text">Validar endereços das VIPs por telefone sob pretexto de "atualização cadastral"</span></label>
+                <label class="checklist-item"><input type="checkbox"><span class="checklist-text">Revisar "Unboxing Experience" do envio do livro (laços, seda, carta)</span></label>
+                <label class="checklist-item"><input type="checkbox"><span class="checklist-text">Disparo logístico antecipado nos Correios (Semanas antes da campanha digital)</span></label>
+            </div>
+
+            <h4 class="checklist-category">Fase 2: A Inauguração (Digital)</h4>
+            <div class="space-y-1 mb-6">
+                <label class="checklist-item"><input type="checkbox"><span class="checklist-text">Finalizar e testar layout do novo Shopify (Página Hero focada na Edição Limitada)</span></label>
+                <label class="checklist-item"><input type="checkbox"><span class="checklist-text">Briefing Afiliadas: Roteiro focado no preenchimento do livro (ASMR/assinatura)</span></label>
+                <label class="checklist-item"><input type="checkbox"><span class="checklist-text">Geração de links parametrizados (UTMs) para rastreio das afiliadas (Sem Cupom)</span></label>
+                <label class="checklist-item"><input type="checkbox"><span class="checklist-text">Vídeo manifesto manifesto da Diretora Criativa abrindo oficialmente a campanha</span></label>
+            </div>
+
+            <h4 class="checklist-category">Fase 3: Fechamento (Relacionamento)</h4>
+            <div class="space-y-1">
+                <label class="checklist-item"><input type="checkbox"><span class="checklist-text">Gerar e organizar em planilha os códigos de rastreio de todos os livros enviados</span></label>
+                <label class="checklist-item"><input type="checkbox"><span class="checklist-text">Equipe comercial mapear o D+3 (3 dias após a confirmação de entrega pelo correio)</span></label>
+                <label class="checklist-item"><input type="checkbox"><span class="checklist-text">Ter script pronto no WhatsApp para abordagem: "Qual selo faltou completar?"</span></label>
+                <label class="checklist-item"><input type="checkbox"><span class="checklist-text">Garantir estoque de contingência da Edição Limitada para repiques VIP</span></label>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const slides = document.querySelectorAll('.slide');
+            const prevButton = document.getElementById('prev');
+            const nextButton = document.getElementById('next');
+            const counterElement = document.getElementById('slide-counter');
+            let currentSlide = 0;
+            const totalSlides = slides.length;
+
+            function showSlide(index) {
+                slides.forEach((slide, i) => {
+                    slide.classList.toggle('active', i === index);
+                });
+                updateCounter();
+                updateNavButtons();
+            }
+
+            function updateCounter() {
+                counterElement.textContent = `Pág ${currentSlide + 1} de ${totalSlides}`;
+            }
+
+            function updateNavButtons() {
+                prevButton.style.display = currentSlide === 0 ? 'none' : 'block';
+                nextButton.style.display = currentSlide === totalSlides - 1 ? 'none' : 'block';
+                
+                const currentSlideElement = slides[currentSlide];
+                // Check if background is dark to change arrows
+                const isDark = currentSlideElement.classList.contains('bg-[#1a1a1a]') || currentSlideElement.id === "slide-21";
+                
+                if (isDark) {
+                    prevButton.style.color = 'white';
+                    nextButton.style.color = 'white';
+                    prevButton.style.borderColor = 'rgba(255, 255, 255, 0.3)';
+                    prevButton.style.backgroundColor = 'rgba(255, 255, 255, 0.1)';
+                } else {
+                    prevButton.style.color = '#1a1a1a';
+                    nextButton.style.color = '#1a1a1a';
+                    prevButton.style.borderColor = 'rgba(26, 26, 26, 0.2)';
+                    prevButton.style.backgroundColor = 'rgba(255, 255, 255, 0.5)';
+                }
+            }
+
+            function nextSlide() {
+                if (currentSlide < totalSlides - 1) { currentSlide++; showSlide(currentSlide); }
+            }
+
+            function prevSlide() {
+                if (currentSlide > 0) { currentSlide--; showSlide(currentSlide); }
+            }
+
+            prevButton.addEventListener('click', prevSlide);
+            nextButton.addEventListener('click', nextSlide);
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight') nextSlide();
+                else if (e.key === 'ArrowLeft') prevSlide();
+                else if (e.key === 'Escape') {
+                    // Close all modals on ESC
+                    document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('active'));
+                }
+            });
+
+            // Close modal when clicking outside box
+            document.querySelectorAll('.modal-overlay').forEach(modal => {
+                modal.addEventListener('click', (e) => {
+                    if(e.target === modal) modal.classList.remove('active');
+                });
+            });
+
+            // Confetti Animation
+            const approveButton = document.getElementById('approve-button');
+            const confettiCanvas = document.getElementById('confetti-canvas');
+            const ctx = confettiCanvas.getContext('2d');
+            let confettiParticles = [];
+            
+            const triggerConfetti = () => {
+                confettiCanvas.width = window.innerWidth;
+                confettiCanvas.height = window.innerHeight;
+                confettiParticles = [];
+                for (let i = 0; i < 120; i++) {
+                    confettiParticles.push({
+                        x: Math.random() * confettiCanvas.width,
+                        y: -Math.random() * confettiCanvas.height,
+                        size: Math.random() * 6 + 4,
+                        speed: Math.random() * 3 + 2,
+                        angle: Math.random() * 360,
+                        tilt: Math.random() * 10 - 5,
+                        tiltAngle: 0,
+                        tiltAngleSpeed: Math.random() * 0.1 + 0.05
+                    });
+                }
+                animateConfetti();
+            };
+
+            const animateConfetti = () => {
+                ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+                confettiParticles.forEach(p => {
+                    ctx.save();
+                    ctx.fillStyle = '#1a1a1a'; // Fashionista black confetti
+                    if (Math.random() > 0.8) ctx.fillStyle = '#B38728'; // Occasional gold
+                    ctx.translate(p.x + p.size / 2, p.y + p.size / 2);
+                    ctx.rotate(p.angle * Math.PI / 180);
+                    ctx.scale(1, Math.cos(p.tiltAngle));
+                    ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+                    ctx.restore();
+                    p.y += p.speed;
+                    p.angle += p.tilt;
+                    p.tiltAngle += p.tiltAngleSpeed;
+                });
+                requestAnimationFrame(animateConfetti);
+            };
+
+            approveButton.addEventListener('click', (e) => {
+                e.preventDefault();
+                triggerConfetti();
+            });
+
+            showSlide(currentSlide);
+        });
+    </script>
+</body>
+</html>
